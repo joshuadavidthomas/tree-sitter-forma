@@ -75,3 +75,7 @@ Commit the regenerated `src/` files alongside any `grammar.js` changes (`nvim-tr
 - [Forma parser](https://github.com/expo/exact/blob/a261a8380ee14b7f8de813e7f90af4f35d8af228/forma/src/syntax.rs)
 - [Forma components](https://github.com/expo/exact/blob/a261a8380ee14b7f8de813e7f90af4f35d8af228/forma/src/component.rs)
 - [TextMate grammar](https://github.com/expo/exact/blob/a261a8380ee14b7f8de813e7f90af4f35d8af228/editors/vscode/syntaxes/exact-forma.tmLanguage.json)
+
+## License
+
+tree-sitter-forma is licensed under the MIT license. See the [`LICENSE`](LICENSE) file for more information.
