@@ -1,0 +1,442 @@
+==================
+Axes, dials, and theme with when clauses
+==================
+
+// Header comment
+forma bluesky
+
+axes
+  dark-style = black | dim  under scheme=dark
+  density = default | compact
+  position = over | under
+
+dials
+  accent: color = #1083fe  control=color group=Colour priority=1 label="Accent"
+  lift: number = 0.1  in 0..0.5  step=0.01
+  fine: number = 0.001  in 0..5e-3
+  gap: length = 8px  in 0px..24px  step=2px
+
+theme
+  surface.page = light-dark(#ffffff, #000000)
+    when dark-style=dim: light-dark(#ffffff, #15202b)
+    when density = compact dark-style=dim: #10161d
+  accent.soft = oklch(from accent calc(l + lift) c h)
+  white_100 = #ffffff  scheme=fixed
+  -exact-label = surface.page
+  when = #123456
+
+---
+
+(source_file
+  (comment)
+  (forma_header
+    name: (identifier))
+  (axes_block
+    (axis_declaration
+      name: (identifier)
+      value: (identifier)
+      value: (identifier)
+      (under_clause))
+    (axis_declaration
+      name: (identifier)
+      value: (identifier)
+      value: (identifier))
+    (axis_declaration
+      name: (identifier)
+      value: (identifier)
+      value: (identifier)))
+  (dials_block
+    (dial_declaration
+      name: (identifier)
+      kind: (kind)
+      value: (value
+        (hex_color))
+      (metadata_entry
+        key: (identifier)
+        value: (identifier))
+      (metadata_entry
+        key: (identifier)
+        value: (identifier))
+      (metadata_entry
+        key: (identifier)
+        value: (number))
+      (metadata_entry
+        key: (identifier)
+        value: (string
+          (string_content))))
+    (dial_declaration
+      name: (identifier)
+      kind: (kind)
+      value: (value
+        (number))
+      (range_clause
+        min: (number)
+        max: (number))
+      (metadata_entry
+        key: (identifier)
+        value: (number)))
+    (dial_declaration
+      name: (identifier)
+      kind: (kind)
+      value: (value
+        (number))
+      (range_clause
+        min: (number)
+        max: (number)))
+    (dial_declaration
+      name: (identifier)
+      kind: (kind)
+      value: (value
+        (dimension))
+      (range_clause
+        min: (dimension)
+        max: (dimension))
+      (metadata_entry
+        key: (identifier)
+        value: (dimension))))
+  (theme_block
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (function_call
+          name: (identifier)
+          (hex_color)
+          (hex_color)))
+      (when_clause
+        (when_condition
+          axis: (identifier)
+          value: (identifier))
+        value: (value
+          (function_call
+            name: (identifier)
+            (hex_color)
+            (hex_color))))
+      (when_clause
+        (when_condition
+          axis: (identifier)
+          value: (identifier))
+        (when_condition
+          axis: (identifier)
+          value: (identifier))
+        value: (value
+          (hex_color))))
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (function_call
+          name: (identifier)
+          (identifier)
+          (identifier)
+          (function_call
+            name: (identifier)
+            (identifier)
+            (identifier))
+          (identifier)
+          (identifier))))
+    (token_declaration
+      name: (token_name
+        (identifier))
+      value: (value
+        (hex_color))
+      (metadata_entry
+        key: (identifier)
+        value: (identifier)))
+    (token_declaration
+      name: (system_token)
+      value: (value
+        (dotted_identifier
+          (identifier)
+          (identifier))))
+    (token_declaration
+      name: (token_name
+        (identifier))
+      value: (value
+        (hex_color)))))
+
+==================
+Icons, exports, components, and params
+==================
+
+forma full
+
+icons
+  icon.reply = icon(sf "bubble.left", material "chat_bubble", svg "icons/reply.svg")
+  icon.cramped=icon(sf "star")
+
+exports
+  surface.page
+  -exact-label
+
+component MapCard
+  params
+    pin: color = accent.fill  control=color  priority=1  label="Pin"
+    zoom: number = 12  in 1..20  step=1
+
+params
+  Card.pad = 12px
+  screens/post.contract#PostButton.radius = 8px
+    when density=compact: 4px
+
+---
+
+(source_file
+  (forma_header
+    name: (identifier))
+  (icons_block
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (function_call
+          name: (identifier)
+          (identifier)
+          (string
+            (string_content))
+          (identifier)
+          (string
+            (string_content))
+          (identifier)
+          (string
+            (string_content)))))
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (function_call
+          name: (identifier)
+          (identifier)
+          (string
+            (string_content))))))
+  (exports_block
+    (export_entry
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier))))
+    (export_entry
+      name: (system_token)))
+  (component_block
+    name: (identifier)
+    (component_params_block
+      (param_declaration
+        name: (identifier)
+        kind: (kind)
+        value: (value
+          (dotted_identifier
+            (identifier)
+            (identifier)))
+        (metadata_entry
+          key: (identifier)
+          value: (identifier))
+        (metadata_entry
+          key: (identifier)
+          value: (number))
+        (metadata_entry
+          key: (identifier)
+          value: (string
+            (string_content))))
+      (param_declaration
+        name: (identifier)
+        kind: (kind)
+        value: (value
+          (number))
+        (range_clause
+          min: (number)
+          max: (number))
+        (metadata_entry
+          key: (identifier)
+          value: (number)))))
+  (params_block
+    (param_override
+      name: (dotted_identifier
+        (identifier)
+        (identifier))
+      value: (value
+        (dimension)))
+    (param_override
+      name: (qualified_param_name)
+      value: (value
+        (dimension))
+      (when_clause
+        (when_condition
+          axis: (identifier)
+          value: (identifier))
+        value: (value
+          (dimension))))))
+
+==================
+CSS values, platform colors, shadows, typography, and URLs
+==================
+
+forma values
+
+theme
+  space.grouped = calc((2px + 3px) * 4)
+  easing.spring = -exact-spring(170, 26, 1)
+  platform.asset = -exact-platform-color(ios named:Brand Red, #c8102e)
+  shadow.ring: box-shadow = 0px 1px 2px #00000033, inset 0px 0px 0px -1px surface.inset
+  type.title: type = italic bold 1.5rem / 32px Georgia, serif
+  type.body = -exact-body/1.35 "InterVariable"
+  u = url(http://example.com/a.svg) // trailing comment
+
+---
+
+(source_file
+  (forma_header
+    name: (identifier))
+  (theme_block
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (function_call
+          name: (identifier)
+          (parenthesized_value
+            (dimension)
+            (dimension))
+          (number))))
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (function_call
+          name: (system_token)
+          (number)
+          (number)
+          (number))))
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (function_call
+          name: (system_token)
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)
+          (hex_color))))
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      kind: (kind)
+      value: (value
+        (dimension)
+        (dimension)
+        (dimension)
+        (hex_color)
+        (identifier)
+        (dimension)
+        (dimension)
+        (dimension)
+        (dimension)
+        (dotted_identifier
+          (identifier)
+          (identifier))))
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      kind: (kind)
+      value: (value
+        (identifier)
+        (identifier)
+        (dimension)
+        (dimension)
+        (identifier)
+        (identifier)))
+    (token_declaration
+      name: (token_name
+        (dotted_identifier
+          (identifier)
+          (identifier)))
+      value: (value
+        (system_token)
+        (number)
+        (string
+          (string_content))))
+    (token_declaration
+      name: (token_name
+        (identifier))
+      value: (value
+        (function_call
+          name: (identifier)
+          (url_literal)))
+      (comment))))
+
+==================
+Missing header rejected
+:error
+==================
+
+theme
+  x = #000
+
+---
+
+==================
+Tab indentation rejected
+:error
+==================
+
+forma tabs
+
+theme
+	x = #000
+
+---
+
+==================
+Recovery on unclosed function call preserves surrounding lines
+==================
+
+forma recovery
+
+theme
+  a = light-dark(#ffffff,
+    when dark-style=dim: #000000
+  b = #111111
+
+---
+
+(source_file
+  (forma_header
+    name: (identifier))
+  (theme_block
+    (token_declaration
+      name: (token_name
+        (identifier))
+      value: (value
+        (function_call
+          name: (identifier)
+          (hex_color)
+          (MISSING ")")))
+      (when_clause
+        (when_condition
+          axis: (identifier)
+          value: (identifier))
+        value: (value
+          (hex_color))))
+    (token_declaration
+      name: (token_name
+        (identifier))
+      value: (value
+        (hex_color)))))

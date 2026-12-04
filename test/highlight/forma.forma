@@ -1,0 +1,54 @@
+// Highlight test
+// <- comment
+
+forma bluesky
+// <- keyword
+//    ^ type
+
+axes
+// <- keyword
+  dark-style = black | dim  under scheme=dark
+  // <- property
+  //           ^ constant
+  //                        ^ keyword
+  //                              ^ property
+  //                                     ^ constant
+
+dials
+// <- keyword
+  accent: color = #1083fe  label="Accent"
+  // <- property
+  //      ^ type.builtin
+  //              ^ string.special
+  //                       ^ attribute
+  //                             ^ string
+  gap: length = 8px  in 0px..24px  step=2px
+  //   ^ type.builtin
+  //            ^ number
+  //                 ^ keyword
+  //                    ^ number
+  //                       ^ operator
+  //                         ^ number
+
+theme
+// <- keyword
+  surface.page = light-dark(#ffffff, #000000)  scheme=fixed
+  // <- property
+  //             ^ function.builtin
+  //                        ^ string.special
+  //                                           ^ attribute
+    when dark-style=dim: #15202b
+    // <- keyword.conditional
+    //   ^ property
+    //              ^ constant
+    //                   ^ string.special
+  -exact-label = -exact-secondary-label
+  // <- constant.builtin
+  //             ^ constant.builtin
+
+icons
+// <- keyword
+  icon.reply = icon(sf "bubble.left")
+  // <- property
+  //           ^ function.builtin
+  //                   ^ string
